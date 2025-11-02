@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if action == 'add' %}
+เพิ่มนักศึกษา
+{% else %}
+แก้ไขข้อมูลนักศึกษา
+{% endif %}
+- Student Management System
+{% endblock %}
+
+{% block content %}
+<!-- Back Button -->
+<div class="mb-6">
+    <a href="{{ url_for('list_students') }}"
+        class="inline-flex items-center px-4 py-1 bg-primary text-white rounded-lg hover:bg-secondary transition-colors duration-300 font-medium shadow-md">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        กลับไปรายชื่อนักศึกษา
+    </a>
+</div>
+
+<!-- Form Card -->
+<div class="bg-gray-50 rounded-xl shadow-lg p-8 max-w-4xl">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">
+        {% if action == 'add' %}
+        เพิ่มนักศึกษาใหม่
+        {% else %}
+        แก้ไขข้อมูลนักศึกษา
+        {% endif %}
+    </h2>
+
+    <form method="POST" class="space-y-6">
+        <!-- Student ID -->
+        <div>
+            <label for="student_id" class="block text-sm font-semibold text-gray-700 mb-2">
+                รหัสนักศึกษา <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="student_id" name="student_id" value="{{ student.student_id if student else '' }}"
+                required placeholder="เช่น STD001"
+                class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+        </div>
+
+        <!-- Name Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- First Name -->
+            <div>
+                <label for="first_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    ชื่อ <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="first_name" name="first_name" value="{{ student.first_name if student else '' }}"
+                    required placeholder="ชื่อ"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+            </div>
+
+            <!-- Last Name -->
+            <div>
+                <label for="last_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    นามสกุล <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="last_name" name="last_name" value="{{ student.last_name if student else '' }}"
+                    required placeholder="นามสกุล"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                อีเมล <span class="text-red-500">*</span>
+            </label>
+            <input type="email" id="email" name="email" value="{{ student.email if student else '' }}" required
+                placeholder="example@university.ac.th"
+                class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+        </div>
+
+        <!-- Phone -->
+        <div>
+            <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                เบอร์โทรศัพท์
+            </label>
+            <input type="text" id="phone" name="phone" value="{{ student.phone if student else '' }}"
+                placeholder="081-234-5678"
+                class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+        </div>
+
+        <!-- Major -->
+        <div>
+            <label for="major" class="block text-sm font-semibold text-gray-700 mb-2">
+                สาขา
+            </label>
+            <select id="major" name="major"
+                class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white">
+                <option value="">เลือกสาขา</option>
+                <option value="Computer Engineering" {% if student and student.major=='Computer Engineering'
+                    %}selected{% endif %}>Computer Engineering</option>
+                <option value="Electrical Engineering" {% if student and student.major=='Electrical Engineering'
+                    %}selected{% endif %}>Electrical Engineering</option>
+                <option value="Mechanical Engineering" {% if student and student.major=='Mechanical Engineering'
+                    %}selected{% endif %}>Mechanical Engineering</option>
+                <option value="Civil Engineering" {% if student and student.major=='Civil Engineering' %}selected{%
+                    endif %}>Civil Engineering</option>
+                <option value="Computer Science" {% if student and student.major=='Computer Science' %}selected{% endif
+                    %}>Computer Science</option>
+                <option value="Information Technology" {% if student and student.major=='Information Technology'
+                    %}selected{% endif %}>Information Technology</option>
+                <option value="Software Engineering" {% if student and student.major=='Software Engineering'
+                    %}selected{% endif %}>Software Engineering</option>
+                <option value="Data Science" {% if student and student.major=='Data Science' %}selected{% endif %}>Data
+                    Science</option>
+            </select>
+        </div>
+
+        <!-- Year Level and GPA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Year Level -->
+            <div>
+                <label for="year_level" class="block text-sm font-semibold text-gray-700 mb-2">
+                    ชั้นปี
+                </label>
+                <select id="year_level" name="year_level"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white">
+                    <option value="1" {% if student and student.year_level==1 %}selected{% endif %}>ปี 1</option>
+                    <option value="2" {% if student and student.year_level==2 %}selected{% endif %}>ปี 2</option>
+                    <option value="3" {% if student and student.year_level==3 %}selected{% endif %}>ปี 3</option>
+                    <option value="4" {% if student and student.year_level==4 %}selected{% endif %}>ปี 4</option>
+                </select>
+            </div>
+
+            <!-- GPA -->
+            <div>
+                <label for="gpa" class="block text-sm font-semibold text-gray-700 mb-2">
+                    เกรดเฉลี่ย (GPA)
+                </label>
+                <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="4"
+                    value="{{ student.gpa if student else '0.00' }}" placeholder="0.00 - 4.00"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+            </div>
+        </div>
+
+        <!-- Enrollment Date and Status -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Enrollment Date -->
+            <div>
+                <label for="enrollment_date" class="block text-sm font-semibold text-gray-700 mb-2">
+                    วันที่สมัครเรียน
+                </label>
+                <input type="date" id="enrollment_date" name="enrollment_date"
+                    value="{{ student.enrollment_date if student else '' }}"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200">
+            </div>
+
+            <!-- Status -->
+            <div>
+                <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">
+                    สถานะ
+                </label>
+                <select id="status" name="status"
+                    class="w-full px-4 py-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white">
+                    <option value="Active" {% if student and student.status=='Active' %}selected{% endif %}>Active
+                    </option>
+                    <option value="Inactive" {% if student and student.status=='Inactive' %}selected{% endif %}>Inactive
+                    </option>
+                    <option value="Graduated" {% if student and student.status=='Graduated' %}selected{% endif %}>
+                        Graduated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex gap-4 pt-6 border-t border-gray-200">
+            <button type="submit"
+                class="flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-300 shadow-md">
+                {% if action == 'add' %}
+                เพิ่มนักศึกษา
+                {% else %}
+                บันทึกการแก้ไข
+                {% endif %}
+            </button>
+            <a href="{{ url_for('list_students') }}"
+                class="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-300 shadow-md text-center">
+                ยกเลิก
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

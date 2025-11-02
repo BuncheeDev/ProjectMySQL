@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    }
+                }
+            }
+        }
+    </script>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-gradient-to-br from-primary to-secondary min-h-screen p-5">
+    <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-primary to-secondary text-white py-8 px-8 text-center">
+            <h1 class="text-4xl font-bold mb-2">ระบบจัดการข้อมูลนักศึกษา</h1>
+            <p class="text-lg opacity-90">Student Management System</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-gray-50 px-8 py-4 border-b-2 border-gray-200">
+            <div class="flex gap-6">
+                <a href="{{ url_for('list_students') }}"
+                    class="text-primary font-semibold hover:text-secondary transition-colors duration-300">
+                    รายชื่อนักศึกษา
+                </a>
+                <a href="{{ url_for('add_student') }}"
+                    class="text-primary font-semibold hover:text-secondary transition-colors duration-300">
+                    เพิ่มนักศึกษา
+                </a>
+                <a href="{{ url_for('api_students') }}" target="_blank"
+                    class="text-primary font-semibold hover:text-secondary transition-colors duration-300">
+                    API
+                </a>
+            </div>
+        </nav>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="px-8 pt-6">
+            {% for category, message in messages %}
+            {% if category == 'success' %}
+            <div class="bg-green-100 border border-green-300 text-green-800 px-4 py-3 rounded-lg mb-4">
+                {{ message }}
+            </div>
+            {% elif category == 'error' %}
+            <div class="bg-red-100 border border-red-300 text-red-800 px-4 py-3 rounded-lg mb-4">
+                {{ message }}
+            </div>
+            {% else %}
+            <div class="bg-blue-100 border border-blue-300 text-blue-800 px-4 py-3 rounded-lg mb-4">
+                {{ message }}
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Main Content -->
+        <div class="p-8">
+            {% block content %}{% endblock %}
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-50 py-5 text-center text-gray-600 border-t-2 border-gray-200">
+            <p>&copy; Mongkol Student Management System | Flask + MySQL</p>
+        </footer>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
